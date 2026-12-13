@@ -44,6 +44,10 @@ if(hero){var W3=innerWidth,d2='';
  var H3=hero.offsetHeight;
  [[.9,.52,26],[.1,.93,20],[.72,.66,14],[.45,.07,10],[.95,.82,12]].forEach(function(v){d2+=flake(v[0]*W3,v[1]*H3,v[2],'#F4C95D',.75)});
  hero.insertAdjacentHTML('afterbegin','<svg class="xd" aria-hidden="true" width="'+W3+'" height="'+H3+'">'+d2+'</svg>')}
+/* season offer banner, main page only */
+var col=/^\/(index\.html)?$/.test(location.pathname)&&document.querySelector('.hero .hgrid>div');
+if(col){s.textContent+='.xo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px;padding:16px 18px 16px 22px;border:2px solid #F4C95D;border-radius:18px;background:linear-gradient(120deg,#8E0D17,#C8102E,#8E0D17);color:#fff}.xo b{font-size:25px;line-height:1.2}.xo a{background:#fff;color:#8E0D17;font-weight:700;padding:10px 22px;border-radius:40px;white-space:nowrap}';
+ col.insertAdjacentHTML('afterbegin','<div class="xo"><b>Seasonal Special Offer</b><a href="contact.html">Contact Us</a></div>')}
 /* stars */
 if(hero){var st='<div class="xs" aria-hidden="true">';for(var i=0;i<55;i++){var z=1.5+R()*2;st+='<i style="left:'+R()*100+'%;top:'+R()*55+'%;width:'+z+'px;height:'+z+'px;animation-delay:-'+R()*2.4+'s"></i>'}hero.insertAdjacentHTML('afterbegin',st+'</div>')}
 /* falling snow */
