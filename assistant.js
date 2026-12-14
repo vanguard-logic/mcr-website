@@ -88,10 +88,10 @@
   }
 
   var css = '' +
-    '#mcrA-btn{position:fixed;right:22px;bottom:96px;z-index:80;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:' + BLUE + ';color:#fff;font:600 15px Calibri,Carlito,"Segoe UI",sans-serif;padding:0 18px 0 6px;height:52px;border-radius:30px;box-shadow:0 10px 24px rgba(0,40,70,.3);transition:transform .2s}' +
+    '#mcrA-btn{position:fixed;right:22px;bottom:96px;z-index:80;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:' + BLUE + ';color:#fff;font:600 15px Open Sans,Calibri,Carlito,"Segoe UI",sans-serif;padding:0 18px 0 6px;height:52px;border-radius:30px;box-shadow:0 10px 24px rgba(0,40,70,.3);transition:transform .2s}' +
     '#mcrA-btn:hover{transform:translateY(-2px)}#mcrA-btn .ic{width:40px;height:40px;border-radius:50%;background:' + RED + ';display:flex;align-items:center;justify-content:center}' +
     '#mcrA-btn.min{padding:0 6px}#mcrA-btn.min .lb{display:none}' +
-    '#mcrA{position:fixed;right:22px;bottom:96px;z-index:90;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 120px);background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,30,60,.3);display:none;flex-direction:column;overflow:hidden;font:16px/1.45 Calibri,Carlito,"Segoe UI",sans-serif;color:#1d2a33}' +
+    '#mcrA{position:fixed;right:22px;bottom:96px;z-index:90;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 120px);background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,30,60,.3);display:none;flex-direction:column;overflow:hidden;font:16px/1.45 Open Sans,Calibri,Carlito,"Segoe UI",sans-serif;color:#1d2a33}' +
     '#mcrA.open{display:flex;animation:mcrUp .25s ease}@keyframes mcrUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}' +
     '#mcrA .hd{background:' + BLUE + ';color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:4px solid ' + RED + '}' +
     '#mcrA .hd .av{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;color:' + RED + ';font-size:14px;flex:none}' +
@@ -102,13 +102,13 @@
     '#mcrA .m.b{background:#fff;border:1px solid #E1E8EE;border-bottom-left-radius:4px}' +
     '#mcrA .m.u{background:' + BLUE + ';color:#fff;margin-left:auto;border-bottom-right-radius:4px}' +
     '#mcrA .lk{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}' +
-    '#mcrA .lk a,#mcrA .lk button{font:600 14px Calibri,Carlito,sans-serif;padding:7px 12px;border-radius:20px;text-decoration:none;cursor:pointer;border:1.5px solid ' + BLUE + ';color:' + BLUE + ';background:#fff}' +
+    '#mcrA .lk a,#mcrA .lk button{font:600 14px Open Sans,Calibri,Carlito,sans-serif;padding:7px 12px;border-radius:20px;text-decoration:none;cursor:pointer;border:1.5px solid ' + BLUE + ';color:' + BLUE + ';background:#fff}' +
     '#mcrA .lk a.wa{background:#25D366;border-color:#25D366;color:#fff}' +
     '#mcrA .lk button{border-color:#C9D6E0;color:#30475A}#mcrA .lk[data-t="send"] button:first-child{background:' + RED + ';border-color:' + RED + ';color:#fff}' +
     '#mcrA .ty{display:inline-flex;gap:4px;padding:12px 14px}#mcrA .ty i{width:7px;height:7px;border-radius:50%;background:#8AA0B2;animation:mcrB 1s infinite}' +
     '#mcrA .ty i:nth-child(2){animation-delay:.15s}#mcrA .ty i:nth-child(3){animation-delay:.3s}@keyframes mcrB{0%,60%,100%{opacity:.3}30%{opacity:1}}' +
     '#mcrA form{display:flex;gap:8px;padding:10px;border-top:1px solid #E1E8EE;background:#fff}' +
-    '#mcrA input{flex:1;border:1.5px solid #C9D6E0;border-radius:24px;padding:10px 14px;font:16px Calibri,Carlito,sans-serif;outline:none;min-width:0}#mcrA input:focus{border-color:' + BLUE + '}' +
+    '#mcrA input{flex:1;border:1.5px solid #C9D6E0;border-radius:24px;padding:10px 14px;font:16px Open Sans,Calibri,Carlito,sans-serif;outline:none;min-width:0}#mcrA input:focus{border-color:' + BLUE + '}' +
     '#mcrA form button{width:44px;height:44px;border-radius:50%;border:0;background:' + RED + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}' +
     '@media(max-width:520px){#mcrA{right:12px;bottom:12px;height:calc(100vh - 90px)}#mcrA-btn{right:16px;bottom:90px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
