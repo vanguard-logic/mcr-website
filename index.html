@@ -37,17 +37,17 @@ h3{font-size:22px}
 .btn-red{background:linear-gradient(135deg,var(--red2),var(--redd));color:#fff;box-shadow:0 10px 26px rgba(204,0,0,.28)}
 .btn-red:hover{box-shadow:0 16px 36px rgba(204,0,0,.42)}
 .btn-blue{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 10px 26px rgba(0,78,122,.25)}
-.btn-line{border-color:var(--blue);color:var(--blue);background:#fff}
+.btn-line{border-color:var(--blue);color:var(--blue);background:#FBF5E8}
 .btn-line:hover{background:var(--blue);color:#fff}
 .btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
-.btn-ghost:hover{background:#fff;color:var(--navy)}
+.btn-ghost:hover{background:#FBF5E8;color:var(--navy)}
 .pulse{animation:pulse 2.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(204,0,0,.45)}70%{box-shadow:0 0 0 16px rgba(204,0,0,0)}100%{box-shadow:0 0 0 0 rgba(204,0,0,0)}}
 .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s linear;pointer-events:none}
 @keyframes rip{to{transform:scale(4);opacity:0}}
 
 /* loader */
-#loader{position:fixed;inset:0;z-index:999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s,visibility .6s}
+#loader{position:fixed;inset:0;z-index:999;background:#FBF5E8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s,visibility .6s}
 #loader.done{opacity:0;visibility:hidden}
 .ld{position:relative;width:240px;height:240px;display:flex;align-items:center;justify-content:center}
 .ld:before,.ld:after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid transparent}
@@ -73,7 +73,7 @@ header.sc{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(10,47,74,.
 .menu .lk:hover,.menu .lk.on{color:var(--navy)}
 .menu .lk:hover:after,.menu .lk.on:after{width:100%}
 .menu .btn{padding:11px 22px;font-size:16px}
-.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#FBF5E8;cursor:pointer}
 .burger i{display:block;height:2px;background:var(--navy);margin:5px 11px;transition:.3s}
 .burger.x i:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
@@ -103,7 +103,7 @@ header.sc{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(10,47,74,.
 .stack .s2{right:0;top:0;width:46%;height:250px;animation:fl 7s ease-in-out infinite}
 .stack .s3{right:4%;bottom:0;width:48%;height:270px;z-index:3;animation:fl 8s ease-in-out infinite -3s}
 @keyframes fl{50%{translate:0 -12px}}
-.tagchip{position:absolute;z-index:4;left:-26px;bottom:60px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 16px 40px rgba(10,47,74,.18);display:flex;gap:12px;align-items:center;font-weight:700;color:var(--navy);animation:fl 6s ease-in-out infinite -1s}
+.tagchip{position:absolute;z-index:4;left:-26px;bottom:60px;background:#FBF5E8;border-radius:16px;padding:14px 18px;box-shadow:0 16px 40px rgba(10,47,74,.18);display:flex;gap:12px;align-items:center;font-weight:700;color:var(--navy);animation:fl 6s ease-in-out infinite -1s}
 .tagchip i{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:20px}
 .tagchip small{display:block;font-weight:400;color:var(--grey);font-size:13px}
 
@@ -127,7 +127,7 @@ header.sc{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(10,47,74,.
 
 /* why cards */
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.wc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;transition:.35s;position:relative;overflow:hidden}
+.wc{background:#FBF5E8;border:1px solid var(--line);border-radius:24px;padding:34px;transition:.35s;position:relative;overflow:hidden}
 .wc:before{content:"";position:absolute;left:0;top:0;height:5px;width:0;background:linear-gradient(90deg,var(--red),var(--blue));transition:width .5s}
 .wc:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(10,47,74,.12)}
 .wc:hover:before{width:100%}
@@ -165,7 +165,7 @@ header.sc{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(10,47,74,.
 .pm a{position:relative;width:260px;height:300px;border-radius:22px;overflow:hidden;flex-shrink:0;box-shadow:0 12px 28px rgba(10,47,74,.12)}
 .pm img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .pm a:hover img{transform:scale(1.08)}
-.pm span{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--navy);font-weight:700;padding:6px 14px;border-radius:30px;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.pm span{position:absolute;left:14px;bottom:14px;background:#FBF5E8;color:var(--navy);font-weight:700;padding:6px 14px;border-radius:30px;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
 
 /* CTA band */
 .band{position:relative;padding:130px 0;color:#fff;overflow:hidden}
@@ -194,7 +194,7 @@ header.sc{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(10,47,74,.
 
 /* segments */
 .segs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.seg{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(10,47,74,.08);transition:.35s}
+.seg{background:#FBF5E8;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(10,47,74,.08);transition:.35s}
 .seg:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(10,47,74,.16)}
 .seg .si{position:relative;height:240px;overflow:hidden}
 .seg .si img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
@@ -209,12 +209,12 @@ header.sc{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(10,47,74,.
 .tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--soft2);border-radius:4px}
 .tl .fill{position:absolute;left:50%;top:0;width:4px;margin-left:-2px;height:0;background:linear-gradient(180deg,var(--red),var(--blue));border-radius:4px}
 .step{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;margin-bottom:70px}
-.step .dot{width:76px;height:76px;margin:0 auto;border-radius:50%;background:#fff;border:4px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--red);position:relative;z-index:2;box-shadow:0 0 0 10px #fff;transition:.4s}
+.step .dot{width:76px;height:76px;margin:0 auto;border-radius:50%;background:#FBF5E8;border:4px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--red);position:relative;z-index:2;box-shadow:0 0 0 10px #fff;transition:.4s}
 .step.in .dot{background:var(--red);color:#fff}
 .step .pic{height:300px;border-radius:24px;overflow:hidden;box-shadow:0 20px 44px rgba(10,47,74,.16)}
 .step .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
 .step:hover .pic img{transform:scale(1.07)}
-.step .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 12px 30px rgba(10,47,74,.06)}
+.step .card{background:#FBF5E8;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 12px 30px rgba(10,47,74,.06)}
 .step .card h3{font-size:30px;margin-bottom:8px}
 .step .card p{color:var(--grey);margin-bottom:14px}
 .step .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -243,7 +243,7 @@ header.sc{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(10,47,74,.
 
 /* faq */
 .faq{max-width:900px;margin:50px auto 0}
-.qa{background:#fff;border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.qa{background:#FBF5E8;border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;transition:box-shadow .3s,border-color .3s}
 .qa.open{border-color:var(--blue);box-shadow:0 14px 34px rgba(10,47,74,.1)}
 .qa button{width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:20px;font-weight:700;color:var(--navy);padding:24px 70px 24px 28px;cursor:pointer;position:relative}
 .qa button:after{content:"+";position:absolute;right:24px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:var(--soft2);color:var(--red);font-size:26px;line-height:36px;text-align:center;transition:.35s}
@@ -270,15 +270,15 @@ header.sc{background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(10,47,74,.
 .cc .ci{width:48px;height:48px;border-radius:14px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .cc small{display:block;color:var(--grey);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .cc b{color:var(--navy);font-size:18px}
-form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:38px;box-shadow:0 20px 50px rgba(10,47,74,.08)}
+form{background:#FBF5E8;border:1px solid var(--line);border-radius:28px;padding:38px;box-shadow:0 20px 50px rgba(10,47,74,.08)}
 form h3{font-size:28px;margin-bottom:6px}
 form .hint{color:var(--grey);margin-bottom:24px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .fld{position:relative;margin-bottom:16px}
-.fld input,.fld select,.fld textarea{width:100%;padding:22px 16px 9px;border:1.5px solid #D5DEE6;border-radius:14px;font-family:inherit;font-size:17px;background:#FAFCFD;color:var(--ink);transition:.25s}
+.fld input,.fld select,.fld textarea{width:100%;padding:22px 16px 9px;border:1.5px solid #D5DEE6;border-radius:14px;font-family:inherit;font-size:17px;background:#F5EEDF;color:var(--ink);transition:.25s}
 .fld textarea{min-height:130px;resize:vertical}
 .fld label{position:absolute;left:16px;top:16px;color:var(--grey);pointer-events:none;transition:.2s}
-.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(0,78,122,.12)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);background:#FBF5E8;box-shadow:0 0 0 4px rgba(0,78,122,.12)}
 .fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label,.fld.sel label{top:5px;font-size:12px;color:var(--blue);letter-spacing:.06em}
 .err{display:none;color:var(--red);margin-bottom:12px;font-size:15px}
 .ok{display:none;background:#EAF6EE;color:#1D6B3A;border-radius:14px;padding:16px;margin-bottom:12px}
@@ -287,7 +287,7 @@ form .hint{color:var(--grey);margin-bottom:24px}
 .soc a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .3s}
 .soc a:hover{transform:translateY(-4px) scale(1.08)}
 .soc .fb{background:#1877F2}.soc .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}.soc .tt{background:#000}.soc .wa{background:#25D366}
-.chat{display:inline-flex;align-items:center;gap:12px;margin-top:18px;background:#fff;border:2px solid #25D366;color:var(--navy);font-weight:700;padding:10px 20px 10px 10px;border-radius:40px;transition:.3s}
+.chat{display:inline-flex;align-items:center;gap:12px;margin-top:18px;background:#FBF5E8;border:2px solid #25D366;color:var(--navy);font-weight:700;padding:10px 20px 10px 10px;border-radius:40px;transition:.3s}
 .chat i{width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center}
 .chat:hover{background:#25D366;color:#fff}
 
@@ -321,7 +321,7 @@ footer a:hover{color:#fff}
 .waf{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;z-index:70;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .waf:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2s infinite}
 @keyframes ring{to{transform:scale(1.6);opacity:0}}
-.top{position:fixed;right:30px;bottom:96px;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;z-index:70;opacity:0;visibility:hidden;transition:.3s;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.top{position:fixed;right:30px;bottom:96px;width:46px;height:46px;border-radius:50%;background:#FBF5E8;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;z-index:70;opacity:0;visibility:hidden;transition:.3s;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.1)}
 .top.show{opacity:1;visibility:visible}.top:hover{background:var(--red);border-color:var(--red)}.top:hover svg{stroke:#fff}
 
 /* reveal */
@@ -331,7 +331,7 @@ footer a:hover{color:#fff}
 .d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}
 
 @media(max-width:1000px){
- .menu{display:none;position:absolute;top:96px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:24px 22px;gap:18px;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+ .menu{display:none;position:absolute;top:96px;left:0;right:0;background:#FBF5E8;flex-direction:column;align-items:flex-start;padding:24px 22px;gap:18px;box-shadow:0 20px 40px rgba(0,0,0,.08)}
  .menu.open{display:flex}.burger{display:block}
  .hgrid,.srow,.ab,.ct{grid-template-columns:1fr}
  .srow.rev .simg{order:0}
@@ -367,6 +367,7 @@ footer a:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.fade,.hero h1 .w{opacity:1!important;transform:none!important}}
 </style><style>@font-face{font-family:'Open Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/open-sans.ttf) format('truetype')}@font-face{font-family:'Open Sans';font-style:italic;font-weight:300 800;font-display:swap;src:url(/fonts/open-sans-italic.ttf) format('truetype')}</style>
 <style>h1,h1 *,h2,h2 *,h3,h3 *{font-weight:500!important}</style>
+<link rel="stylesheet" href="/corp.css?v=1">
 </head>
 <body class="loading"><div id="loader"><div class="ld"><img src="img/mcr-logo.png" alt="MCR Concept"></div><div class="ldbar"><i id="ldbar"></i></div><div class="ldt" id="ldt">LOADING 0%</div></div><div id="progress"></div>
 <header id="hdr"><div class="wrap nav">
@@ -419,7 +420,7 @@ footer a:hover{color:#fff}
  </div>
 </div></section>
 
-<section><div class="wrap"><div class="center rv"><div class="eyebrow">What We Formulate</div><h2>A world of flavour</h2><p class="lead">From fizzy drinks to crunchy snacks. Hover to pause.</p></div></div>
+<section><div class="wrap"><div class="center rv"><div class="eyebrow">What We Formulate</div><h2>A world of flavour</h2><p class="lead">From fizzy drinks to crunchy snacks.</p></div></div>
 <div class="pm rv" style="margin-top:46px"><div class="tr"><a href="products.html"><img src="img/photos/bev.jpg" alt="Beverages" loading="lazy"><span>Beverages</span></a><a href="products.html"><img src="img/photos/syrups.jpg" alt="Syrups" loading="lazy"><span>Syrups</span></a><a href="products.html"><img src="img/photos/sauces.jpg" alt="Sauces" loading="lazy"><span>Sauces</span></a><a href="products.html"><img src="img/photos/pulp.jpg" alt="Fruit Pulps" loading="lazy"><span>Fruit Pulps</span></a><a href="products.html"><img src="img/photos/dairy.jpg" alt="Dairy &amp; Desserts" loading="lazy"><span>Dairy & Desserts</span></a><a href="products.html"><img src="img/photos/bakery.jpg" alt="Bakery" loading="lazy"><span>Bakery</span></a><a href="products.html"><img src="img/photos/dried.jpg" alt="Dried Snacks" loading="lazy"><span>Dried Snacks</span></a><a href="products.html"><img src="img/photos/tea.jpg" alt="Tea Blends" loading="lazy"><span>Tea Blends</span></a><a href="products.html"><img src="img/photos/pickles.jpg" alt="Pickles" loading="lazy"><span>Pickles</span></a><a href="products.html"><img src="img/photos/bev.jpg" alt="Beverages" loading="lazy"><span>Beverages</span></a><a href="products.html"><img src="img/photos/syrups.jpg" alt="Syrups" loading="lazy"><span>Syrups</span></a><a href="products.html"><img src="img/photos/sauces.jpg" alt="Sauces" loading="lazy"><span>Sauces</span></a><a href="products.html"><img src="img/photos/pulp.jpg" alt="Fruit Pulps" loading="lazy"><span>Fruit Pulps</span></a><a href="products.html"><img src="img/photos/dairy.jpg" alt="Dairy &amp; Desserts" loading="lazy"><span>Dairy & Desserts</span></a><a href="products.html"><img src="img/photos/bakery.jpg" alt="Bakery" loading="lazy"><span>Bakery</span></a><a href="products.html"><img src="img/photos/dried.jpg" alt="Dried Snacks" loading="lazy"><span>Dried Snacks</span></a><a href="products.html"><img src="img/photos/tea.jpg" alt="Tea Blends" loading="lazy"><span>Tea Blends</span></a><a href="products.html"><img src="img/photos/pickles.jpg" alt="Pickles" loading="lazy"><span>Pickles</span></a></div></div></section>
 
 <div class="band"><div class="bg" style="background-image:url('img/photos/range.jpg')"></div><div class="wrap rv l">
