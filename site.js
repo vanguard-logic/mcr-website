@@ -47,7 +47,7 @@
   }
   /* 4c Thank-you popup */
   if (ty) { ty.querySelector('button').onclick = function () { ty.close(); }; ty.onclick = function (e) { if (e.target === ty) ty.close(); }; }
-  function thanks(n) { $('#tyh').textContent = 'Thank You, ' + n; msg.hidden = true; if (ty.showModal) ty.showModal(); else say('Thank you. We have received your enquiry and will contact you soon.', 'good'); }
+  function thanks() { msg.hidden = true; if (ty.showModal) ty.showModal(); else say('Thank you for your enquiry. Our team will be in touch with you shortly.', 'good'); }
   /* 4d Check and send */
   f.onsubmit = function (e) {
     e.preventDefault();
@@ -58,13 +58,13 @@
     if (!v('country')) return need('country', 'Please select your country.');
     var n = v('phone').replace(/\D/g, '').length;
     if (n < 5 || n > 17 || /[a-z]/i.test(v('phone'))) return need('phone', 'Please enter a valid mobile or WhatsApp number.');
-    if (!v('idea')) return need('idea', 'Please describe your product idea.');
+    if (!v('idea')) return need('idea', 'Please tell us about your product idea.');
     b.disabled = true; msg.hidden = true; b.parentNode.before(msg);
     fetch('https://formsubmit.co/ajax/mcr@mcrconceptvld.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ _subject: 'Website enquiry - ' + v('name') + ' (' + v('country') + ')', _cc: 'migiecmb@gmail.com', _template: 'table', _captcha: 'false', Name: v('name'), Company: v('company') || '-', Email: v('email'), Country: v('country'), Mobile: number(), Category: v('cat'), Idea: v('idea') }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (r) { if (String(r.success) === 'false') throw 0; var who = v('name'); f.reset(); c.onchange(); thanks(who); })
-      .catch(function () { say('Your enquiry could not be sent. Please email mcr@mcrconceptvld.com or message us on WhatsApp.', 'bad'); })
+      .then(function (r) { if (String(r.success) === 'false') throw 0; f.reset(); c.onchange(); thanks(); })
+      .catch(function () { say('We were unable to send your enquiry. Please email mcr@mcrconceptvld.com or contact us on WhatsApp.', 'bad'); })
       .finally(function () { b.disabled = false; });
   };
 })();
