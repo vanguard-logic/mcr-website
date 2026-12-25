@@ -135,7 +135,7 @@
   var MAP = { 'Our services': 'services', 'Pricing': 'price', 'Talk to us': 'contact' };
   var START = {}; START[BF] = 'f'; START[BM] = 'm'; START[BA] = 'a';
 
-  var NS = 'Not sure yet', TD = 'Prefer to discuss';
+  var SE = 'Something else', NS = 'Not sure yet', TD = 'Prefer to discuss';
   var END = [
     { k: 'Name', q: 'Thank you. What is your name?' },
     { k: 'Contact', q: 'Your WhatsApp number or email, so we can reply to you.' }
@@ -151,26 +151,26 @@
       { k: 'Batch size', q: 'How much do you plan to make in one batch? You can tap an option or type an amount.', o: ['Under 10 kg / L', '10 to 100 kg / L', '100 to 1,000 kg / L', 'Over 1,000 kg / L', NS] },
       { k: 'Target market', q: 'Who will buy your product?', o: ['Shops and supermarkets', 'Hotels, restaurants and cafés', 'Factories / bulk buyers', 'Export', 'Online / direct', NS] },
       { k: 'Packaging', q: 'How will it be packed, and in what size? For example "200 ml bottle" or "1 kg pouch".', o: ['Bottle', 'Jar', 'Pouch or sachet', 'Can', 'Tub or cup', 'Bulk pack', NS] },
-      { k: 'Target selling price', q: 'What selling price do you have in mind per pack? We use this to choose ingredients that fit your price.', o: [NS] },
-      { k: 'Development budget', q: 'What budget do you have for developing this product? This helps us suggest the right project scope.', o: [NS, TD] }
+      { k: 'Target selling price', q: 'What selling price do you have in mind per pack? We use this to choose ingredients that fit your price. Tap an option, or type a price.', o: ['Economy', 'Mid-range', 'Premium', NS] },
+      { k: 'Development budget', q: 'What budget do you have for developing this product? This helps us suggest the right project scope. Tap an option, or type an amount.', o: ['Small budget', 'Medium budget', 'Flexible budget', NS, TD] }
     ] },
     m: { t: 'Machinery brief', i: 'We build every machine around your needs, from standard designs to fully custom fabrication. Please answer a few quick questions (about 1 minute) so we can design the right machine for you.', q: [
-      { k: 'Machine needed', q: 'What machine or line do you need? Describe it in your own words, for example "powder sachet filling machine" or "200 L cooking kettle with stirrer".' },
+      { k: 'Machine needed', q: 'What machine or line do you need? Tap an option, or describe it in your own words.', o: ['Mixing machine', 'Cooking kettle or tank', 'Filling machine', 'Capping or sealing machine', 'Labelling machine', 'Complete production line', SE, NS], own: 'Please describe the machine you need, for example "powder sachet filling machine" or "200 L cooking kettle with stirrer".' },
       { k: 'Product handled', q: 'What product will the machine handle, and in what form? Tap an option or type the product name.', o: ['Liquid', 'Thick liquid or sauce', 'Paste', 'Powder', 'Granules', 'Solid pieces', NS] },
       { k: 'Output needed', q: 'What output do you need? For example "500 bottles per hour" or "200 kg per day".', o: ['Under 100 units / hour', '100 to 500 units / hour', '500 to 2,000 units / hour', 'Over 2,000 units / hour', NS] },
       { k: 'Automation', q: 'What level of automation do you want?', o: ['Manual', 'Semi-automatic', 'Fully automatic', NS] },
       { k: 'Container / pack', q: 'What container or pack will it work with, and what size?', o: ['Bottle', 'Jar', 'Pouch or sachet', 'Can', 'Tub or cup', 'Bulk', 'Not applicable', NS] },
       { k: 'Power and space', q: 'What power supply do you have? You can also type any limits on floor space.', o: ['Single phase', 'Three phase', NS] },
       TIME,
-      { k: 'Budget', q: 'What budget do you have for this machine?', o: [NS, TD] }
+      { k: 'Budget', q: 'What budget do you have for this machine? Tap an option, or type an amount.', o: ['Small budget', 'Medium budget', 'Flexible budget', NS, TD] }
     ] },
     a: { t: 'App brief', i: 'We can customise any of our apps or build a new one, tailored to the way your business works. Please answer a few quick questions (about 1 minute).', q: [
-      { k: 'App needs', q: 'What do you need the app to do? Describe it in your own words, for example "track raw material stock and expiry dates" or "cost our menu items".' },
+      { k: 'App needs', q: 'What do you need the app to do? Tap an option, or describe it in your own words.', o: ['Track stock and expiry dates', 'Manage recipes and production', 'Calculate product costs', 'Calculate menu costs', 'Manage purchasing and deliveries', SE], own: 'Please describe what you need the app to do, for example "record staff attendance and shifts".' },
       { k: 'Business type', q: 'What type of business is it for?', o: ['Food or beverage factory', 'Hotel, restaurant or café', 'Warehouse or store', 'Retail or distribution', 'Other'] },
       { k: 'Starting point', q: 'How would you like to start?', o: ['Use one of your apps as it is', 'Customise one of your apps', 'Build a new app', NS] },
       { k: 'Users', q: 'How many people will use it?', o: ['1 to 5', '6 to 20', '21 to 100', 'Over 100', NS] },
       { k: 'Devices', q: 'Which devices will it be used on?', o: ['Phone', 'Tablet', 'Computer', 'All of these'] },
-      { k: 'Connections', q: 'Does it need to connect with anything else, such as accounts software or an existing system? Type the name, or tap an option.', o: ['No', NS] },
+      { k: 'Connections', q: 'Does it need to connect with anything else, such as accounts software or an existing system? Tap an option, or type the name.', o: ['No', 'Accounts software', 'Point-of-sale (POS) system', 'Another existing system', NS] },
       TIME,
       { k: 'Payment preference', q: 'How would you prefer to pay?', o: ['Outright purchase', 'Monthly subscription', NS] }
     ] }
@@ -228,6 +228,7 @@
     if (s.k === 'Contact' && !(/@/.test(v) || (v.replace(/\D/g, '').length >= 7))) return bot('Please enter a WhatsApp number or an email address so we can reply to you.');
     if (s.dyn === 'prod' && v === 'Other product') { brief.typing = true; return askNext(); }
     if (s.k === 'Product' && v.length < 3) return bot('Please describe it in a few words.');
+    if (s.own && v === SE) return bot(s.own);
     brief.a[s.k] = v; brief.n++; brief.typing = false;
     if (brief.n < brief.list.length) return askNext();
     finish();
@@ -246,7 +247,7 @@
     var wt = briefText();
     fetch('https://formsubmit.co/ajax/mcr@mcrconceptvld.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function () { note.remove(); brief = null; bot('Thank you, ' + a.Name + '! Your ' + t.toLowerCase() + ' has been sent to our team. We will contact you soon. If it is urgent, you can also send it on WhatsApp.', null, true, wt, CHIPS.slice(0, 3)); })
+      .then(function (r) { if (String(r.success) === 'false') throw 0; note.remove(); brief = null; bot('Thank you, ' + a.Name + '! Your ' + t.toLowerCase() + ' has been sent to our team. We will contact you soon. If it is urgent, you can also send it on WhatsApp.', null, true, wt, CHIPS.slice(0, 3)); })
       .catch(function () { note.remove(); bot('Sorry, the brief could not be sent from here. Tap WhatsApp Us to send it to us directly.', null, true, wt); });
   }
 
