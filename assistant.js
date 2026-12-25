@@ -2,17 +2,17 @@
 (function () {
   if (window.__mcrAssistant) return; window.__mcrAssistant = 1;
   var WA = 'https://wa.me/94729818965';
-  var R = '/';
-  var BLUE = '#004E7A', RED = '#CC0000';
+  var R = document.currentScript.src.replace(/assistant\.js.*$/, '');
+  var BLUE = '#00507a', RED = '#00507a';
 
   var L = {
     services: ['Our Services', R + 'services.html'],
     process: ['How We Work', R + 'process.html'],
-    products: ['What We Formulate', R + 'products.html'],
+    products: ['Formulations', R + 'products.html'],
     faq: ['FAQ', R + 'faq.html'],
     about: ['About Us', R + 'about.html'],
     contact: ['Contact Form', R + 'contact.html'],
-    vanguard: ['Apps & Machines', R + 'vanguard.html'],
+    vanguard: ['Apps / Software and Machinery', R + 'vanguard.html'],
     processing: ['Processing & Mixing', R + 'machines/processing.html'],
     filling: ['Filling Machines', R + 'machines/filling.html'],
     packaging: ['Packaging Machines', R + 'machines/packaging.html'],
@@ -40,7 +40,7 @@
     { k: ['product', 'category', 'categories', 'what can you make', 'what can you formulate', 'what formula', 'which product', 'what do you formulate', 'type', 'list'], a: 'We formulate almost any food or beverage product, far more than we could ever list. For example: drinks and juices, syrups, sauces such as soy sauce, seasonings such as biryani mix, stock powders, instant premixes, dairy, bakery, snacks, pickles and much more.\nTell us what you want to make, and we will build the formula around your batch size, target market and selling price.', s: 'f' },
     { k: ['formula', 'recipe', 'develop', 'development', 'new product', 'reformulat', 'improve', 'clean label', 'idea', 'how do i start', 'how to start', 'get started', 'start a project', 'start my project', 'begin'], b: 'f', a: 'We create new recipes and improve existing ones, balancing taste, texture, cost and shelf life. You receive an approved formula and samples, and you own the formula.', l: ['services', 'contact'] },
     { k: ['shelf life', 'shelf-life', 'stability', 'stable', 'label', 'labelling', 'labeling', 'compliance', 'standard', 'regulation', 'legal', 'preservative', 'ph', 'brix', 'safe', 'safety', 'spoil', 'expiry'], a: 'We make sure your product stays safe, stable and legal. This covers shelf-life trials, Brix, pH and preservation control, and labelling to local and international standards. You receive the product specification and label data.', l: ['services', 'contact'] },
-    { k: ['scale', 'scale up', 'scale-up', 'training', 'train', 'staff', 'batch sheet', 'sop', 'pilot', 'commercial production', 'mass production', 'large batch'], a: 'We take your formula from the lab bench to full production: pilot batches, commercial runs, batch sheets and SOPs. Then we train your team on site to make it right every time.', l: ['services', 'contact'] },
+    { k: ['scale', 'scale up', 'scale-up', 'training', 'train', 'staff', 'batch sheet', 'sop', 'pilot', 'commercial production', 'mass production', 'large batch'], a: 'We take your formula from the sample to full production: pilot batches, commercial runs, batch sheets and SOPs. Then we train your team on site to make it right every time.', l: ['services', 'contact'] },
     { k: ['machine', 'machinery', 'equipment', 'tank', 'mixer', 'mixing', 'cooking', 'kettle', 'boiler', 'filling', 'filler', 'packaging', 'packing', 'sealing', 'sealer', 'sachet', 'bottling', 'capping', 'labelling machine', 'labeling machine', 'conveyor', 'dryer', 'drier', 'grinder', 'pulveriser', 'pulverizer', 'oven', 'extruder', 'pasteuriser', 'pasteurizer', 'homogeniser', 'homogenizer', 'fabricate', 'fabrication', 'custom machine', 'stainless', 'automatic', 'automation', 'semi automatic', 'production line'], b: 'm', a: 'We can fabricate almost any processing, filling or packaging machine, including fully custom designs. Every machine is built around your product, output, space and budget, from manual to fully automatic.' },
     { k: ['process', 'step', 'how do you work', 'how you work', 'how does it work', 'how it works', 'procedure'], a: 'We work in five clear steps:\n1. Brief\n2. Formulate\n3. Test\n4. Scale Up\n5. Launch\nYou approve every step.', l: ['process', 'contact'] },
     { k: ['how long', 'time', 'timeline', 'duration', 'week', 'month', 'fast', 'quick', 'when'], a: 'Most projects take 2 days to 2 weeks, depending on the formulation. Once you submit your details, we will let you know the expected timeline.', l: ['process', 'contact'] },
@@ -88,29 +88,29 @@
   }
 
   var css = '' +
-    '#mcrA-btn{position:fixed;right:22px;bottom:96px;z-index:80;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:' + BLUE + ';color:#fff;font:600 15px Open Sans,Calibri,Carlito,"Segoe UI",sans-serif;padding:0 18px 0 6px;height:52px;border-radius:30px;box-shadow:0 10px 24px rgba(0,40,70,.3);transition:transform .2s}' +
-    '#mcrA-btn:hover{transform:translateY(-2px)}#mcrA-btn .ic{width:40px;height:40px;border-radius:50%;background:' + RED + ';display:flex;align-items:center;justify-content:center}' +
+    '#mcrA-btn{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:' + BLUE + ';color:#fff;font:600 15px HK,"Segoe UI",Arial,sans-serif;padding:0 18px 0 6px;height:52px;border-radius:30px;background-image:linear-gradient(180deg,#0a6595,#004a72);box-shadow:inset 0 1px 0 #ffffff47,inset 0 -2px 0 #00304a66,0 0 0 1px #ffffff4d,0 10px 22px -8px #00304a99;transition:transform .2s}' +
+    '#mcrA-btn:hover{transform:translateY(-2px)}#mcrA-btn:active{transform:translateY(1px) scale(.95)}#mcrA-btn .ic{width:40px;height:40px;border-radius:50%;background:' + RED + ';display:flex;align-items:center;justify-content:center}' +
     '#mcrA-btn.min{padding:0 6px}#mcrA-btn.min .lb{display:none}' +
-    '#mcrA{position:fixed;right:22px;bottom:96px;z-index:90;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 120px);background:#FBF5E8;border-radius:18px;box-shadow:0 24px 60px rgba(0,30,60,.3);display:none;flex-direction:column;overflow:hidden;font:16px/1.45 Open Sans,Calibri,Carlito,"Segoe UI",sans-serif;color:#1d2a33}' +
+    '#mcrA{position:fixed;right:22px;bottom:22px;z-index:90;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 120px);background:#fff;border-radius:4px;box-shadow:0 24px 60px rgba(0,30,60,.3);display:none;flex-direction:column;overflow:hidden;font:16px/1.45 HK,"Segoe UI",Arial,sans-serif;color:#1d2a33}' +
     '#mcrA.open{display:flex;animation:mcrUp .25s ease}@keyframes mcrUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}' +
-    '#mcrA .hd{background:' + BLUE + ';color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:4px solid ' + RED + '}' +
-    '#mcrA .hd .av{width:40px;height:40px;border-radius:50%;background:#FBF5E8;display:flex;align-items:center;justify-content:center;font-weight:700;color:' + RED + ';font-size:14px;flex:none}' +
+    '#mcrA .hd{background:' + BLUE + ';color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;'+'}' +
+    '#mcrA .hd .av{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;color:' + RED + ';font-size:14px;flex:none}' +
     '#mcrA .hd b{display:block;font-size:17px}#mcrA .hd small{opacity:.85;font-size:13px}' +
     '#mcrA .hd button{margin-left:auto;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:0 4px}' +
-    '#mcrA .bd{flex:1;overflow-y:auto;padding:16px;background:#F5EEDF}' +
+    '#mcrA .bd{flex:1;overflow-y:auto;padding:16px;background:#f3f5f7}' +
     '#mcrA .m{max-width:86%;margin-bottom:10px;padding:10px 14px;border-radius:14px;white-space:pre-line;word-wrap:break-word}' +
-    '#mcrA .m.b{background:#FBF5E8;border:1px solid #E1E8EE;border-bottom-left-radius:4px}' +
+    '#mcrA .m.b{background:#fff;border:1px solid #E1E8EE;border-bottom-left-radius:4px}' +
     '#mcrA .m.u{background:' + BLUE + ';color:#fff;margin-left:auto;border-bottom-right-radius:4px}' +
     '#mcrA .lk{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}' +
-    '#mcrA .lk a,#mcrA .lk button{font:600 14px Open Sans,Calibri,Carlito,sans-serif;padding:7px 12px;border-radius:20px;text-decoration:none;cursor:pointer;border:1.5px solid ' + BLUE + ';color:' + BLUE + ';background:#FBF5E8}' +
+    '#mcrA .lk a,#mcrA .lk button{font:600 14px HK,Arial,sans-serif;padding:7px 12px;border-radius:20px;text-decoration:none;cursor:pointer;border:1.5px solid ' + BLUE + ';color:' + BLUE + ';background:#fff}' +
     '#mcrA .lk a.wa{background:#25D366;border-color:#25D366;color:#fff}' +
     '#mcrA .lk button{border-color:#C9D6E0;color:#30475A}#mcrA .lk[data-t="send"] button:first-child{background:' + RED + ';border-color:' + RED + ';color:#fff}' +
     '#mcrA .ty{display:inline-flex;gap:4px;padding:12px 14px}#mcrA .ty i{width:7px;height:7px;border-radius:50%;background:#8AA0B2;animation:mcrB 1s infinite}' +
     '#mcrA .ty i:nth-child(2){animation-delay:.15s}#mcrA .ty i:nth-child(3){animation-delay:.3s}@keyframes mcrB{0%,60%,100%{opacity:.3}30%{opacity:1}}' +
-    '#mcrA form{display:flex;gap:8px;padding:10px;border-top:1px solid #E1E8EE;background:#FBF5E8}' +
-    '#mcrA input{flex:1;border:1.5px solid #C9D6E0;border-radius:24px;padding:10px 14px;font:16px Open Sans,Calibri,Carlito,sans-serif;outline:none;min-width:0}#mcrA input:focus{border-color:' + BLUE + '}' +
+    '#mcrA form{display:flex;gap:8px;padding:10px;border-top:1px solid #E1E8EE;background:#fff}' +
+    '#mcrA input{flex:1;border:1.5px solid #C9D6E0;border-radius:24px;padding:10px 14px;font:16px HK,Arial,sans-serif;outline:none;min-width:0}#mcrA input:focus{border-color:' + BLUE + '}' +
     '#mcrA form button{width:44px;height:44px;border-radius:50%;border:0;background:' + RED + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}' +
-    '@media(max-width:520px){#mcrA{right:12px;bottom:12px;height:calc(100vh - 90px)}#mcrA-btn{right:16px;bottom:90px}}';
+    '@media(max-width:640px){#mcrA-btn{padding:0 6px}#mcrA-btn .lb{display:none}#mcrA-btn.up{display:none}}@media(max-width:520px){#mcrA{right:12px;bottom:12px;height:calc(100vh - 90px)}#mcrA-btn{right:14px;bottom:14px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var chat = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>';
@@ -123,6 +123,7 @@
     '<div class="bd"></div><form><input type="text" placeholder="Type your question…" aria-label="Your question" autocomplete="off"><button type="submit" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>';
   document.body.appendChild(btn); document.body.appendChild(box);
   setTimeout(function () { btn.classList.add('min'); }, 12000);
+  function near() { btn.classList.toggle('up', scrollY < 260); } near(); addEventListener('scroll', near, { passive: true });
 
   var bd = box.querySelector('.bd'), inp = box.querySelector('input'), started = false, misses = 0;
   var CATALOG = [{"c": "Beverages & RTD Drinks", "f": false, "p": [["Fruit Juices & Nectars", "NOPA"], ["Carbonated Soft Drinks", "NA"], ["Iced Tea & Herbal Drinks", "NOPA"], ["Energy & Sports Drinks", "NA"], ["Plant-Based Milks", "NOP"], ["Smoothies & Shakes", "NOPA"], ["Flavoured & Vitamin Water", "NOA"], ["Ready-to-Drink Coffee", "NOPA"], ["Mocktails & Mixers", "NA"], ["RTD Cup Drinks", "NA"]]}, {"c": "Syrups & Cordials", "f": false, "p": [["Cocktail & Mocktail Syrups", "NOA"], ["Coffee & Café Syrups", "NOA"], ["Fruit Cordials & Squashes", "NOA"], ["Herbal & Spiced Syrups", "NOP"], ["Sugar-Free Syrups", "NPA"], ["Dessert & Topping Syrups", "NA"], ["Shaved Ice & Slush Syrups", "NA"]]}, {"c": "Fruit Pulps & Purées", "f": false, "p": [["Single Fruit Pulps", "NOP"], ["Mixed Fruit Purées", "NOP"], ["Fruit Concentrates", "NOA"], ["Jams & Fruit Spreads", "NOA"], ["Bakery Fruit Fillings", "NA"], ["Vegetable Purées", "NOP"], ["Baby Food Purées", "NO"]]}, {"c": "Sauces & Dressings", "f": false, "p": [["Chilli & Hot Sauces", "NOPA"], ["Tomato Ketchup", "NOA"], ["Soy & Oyster-Style Sauces", "NPA"], ["Mayonnaise & Egg-Free Mayo", "NPA"], ["Salad Dressings", "NOPA"], ["Cooking & Curry Sauces", "NOPA"], ["Dips & Chutneys", "NOPA"], ["BBQ Sauces & Glazes", "NA"]]}, {"c": "Dairy & Frozen Desserts", "f": false, "p": [["Ice Cream", "NOPA"], ["Sorbets & Frozen Desserts", "NOPA"], ["Yoghurt & Curd", "NOP"], ["Flavoured Milk", "NOPA"], ["Puddings & Custards", "NPA"], ["Cheese Sauces & Spreads", "NPA"], ["Milkshake & Soft-Serve Bases", "NPA"]]}, {"c": "Bakery & Confectionery", "f": false, "p": [["Breads & Buns", "NOPA"], ["Cakes & Sponges", "NOPA"], ["Biscuits & Cookies", "NOPA"], ["Pastries & Puffs", "NPA"], ["Creams & Fillings", "NPA"], ["Toffees & Sweets", "NOPA"], ["Chocolate & Coatings", "NPA"], ["Bakery Premixes", "NOPA"]]}, {"c": "Spice Mixes & Seasonings", "f": false, "p": [["Curry Powders", "NOA"], ["Biryani & Rice Masalas", "NOA"], ["Garam Masala & Spice Blends", "NO"], ["Chilli Blends", "NOA"], ["Herb Blends", "NO"], ["Spice Rubs", "NOA"], ["Tempering Mixes", "NO"]]}, {"c": "Seasonings & Marinades", "f": true, "p": [["Chicken Seasoning", "NA"], ["BBQ & Grill Marinades", "NOPA"], ["Tandoori & Tikka Marinades", "NOA"], ["Seafood Marinades", "NOA"], ["Meat Tenderising Marinades", "NA"], ["Fried Rice & Noodle Seasoning", "NPA"], ["Stock & Soup Seasoning", "NOPA"], ["Snack Seasonings", "NA"], ["Plant-Based Meat Seasoning", "NOP"]]}, {"c": "Dehydrated & Freeze-Dried", "f": false, "p": [["Dehydrated Fruits", "NOA"], ["Freeze-Dried Fruits", "NO"], ["Vegetable Chips & Crisps", "NOPA"], ["Fruit & Vegetable Powders", "NOP"], ["Instant Soup Mixes", "NOPA"], ["Instant Drink Powders", "NOPA"], ["Dried Herbs & Leaves", "NO"], ["Coconut Products", "NOP"]]}, {"c": "Tea & Herbal Blends", "f": false, "p": [["Black & Green Tea Blends", "NO"], ["Flavoured Teas", "NOA"], ["Herbal Infusions", "NO"], ["Wellness Blends", "NO"], ["Chai & Spiced Tea", "NOA"], ["Iced Tea Premixes", "NOA"], ["Instant Tea Powders", "NA"]]}, {"c": "Pickles & Vegetables in Brine", "f": false, "p": [["Mixed Vegetable Pickles", "NOA"], ["Lime & Mango Pickles", "NOA"], ["Chilli Pickles", "NOA"], ["Vegetables in Brine", "NO"], ["Olives, Gherkins & Capers", "NO"], ["Fermented Vegetables", "NOP"], ["Relishes", "NOA"]]}];
