@@ -36,7 +36,7 @@ p{font-size:18px;line-height:1.5;color:#44525c}
   function fail(){
     try{sessionStorage.removeItem(key)}catch(e){}
     document.getElementById('t').textContent='Page not found';
-    document.getElementById('m').textContent='Sorry, this page does not exist. Please go to the home page or message us on WhatsApp.';
+    document.getElementById('m').textContent='The page you are looking for may have moved or no longer exists.';
     document.getElementById('s').style.display='none';
     document.getElementById('b').style.display='flex';
   }

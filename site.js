@@ -47,7 +47,7 @@
   }
   /* 4c Thank-you popup */
   if (ty) { ty.querySelector('button').onclick = function () { ty.close(); }; ty.onclick = function (e) { if (e.target === ty) ty.close(); }; }
-  function thanks() { msg.hidden = true; if (ty.showModal) ty.showModal(); else say('Thank you for your enquiry. Our team will be in touch with you shortly.', 'good'); }
+  function thanks() { msg.hidden = true; if (ty.showModal) ty.showModal(); else say('Thank you for your enquiry. Our team will be in touch shortly.', 'good'); }
   /* 4d Check and send */
   f.onsubmit = function (e) {
     e.preventDefault();
@@ -59,13 +59,13 @@
     var n = v('phone').replace(/\D/g, '').length;
     if (n < 5 || n > 17 || /[a-z]/i.test(v('phone'))) return need('phone', 'Please enter a valid mobile or WhatsApp number.');
     if (!v('idea')) return need('idea', 'Please tell us about your product idea.');
-    if (!f.elements.agree.checked) return need('agree', 'Please tick the box to agree, so that we can reply to you.');
+    if (!f.elements.agree.checked) return need('agree', 'Please tick the box to agree so that we can reply to you.');
     b.disabled = true; msg.hidden = true; b.parentNode.before(msg);
     fetch('https://formsubmit.co/ajax/mcr@mcrconceptvld.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ _subject: 'Website enquiry - ' + v('name') + ' (' + v('country') + ')', _cc: 'migiecmb@gmail.com', _template: 'table', _captcha: 'false', Name: v('name'), Company: v('company') || '-', Email: v('email'), Country: v('country'), Mobile: number(), Category: v('cat'), Idea: v('idea') }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (r) { if (String(r.success) === 'false') throw 0; f.reset(); c.onchange(); thanks(); })
-      .catch(function () { say('We were unable to send your enquiry. Please email mcr@mcrconceptvld.com or contact us on WhatsApp.', 'bad'); })
+      .catch(function () { say('Sorry, we could not send your enquiry. Please email mcr@mcrconceptvld.com or contact us on WhatsApp.', 'bad'); })
       .finally(function () { b.disabled = false; });
   };
 })();
