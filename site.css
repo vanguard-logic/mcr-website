@@ -1,6 +1,6 @@
 /* MCR Concept website styles
    INDEX: 1 Font and colours | 2 Basics | 3 Header and menu | 4 First screen | 5 Sections and lists
-          6 Formulation portfolio | 7 Form | 8 Apps and machinery | 9 Closing band and footer | 10 Tablet | 11 Phone */
+          6 Formulation portfolio | 7 Form | 8 Apps and machinery | 9 Closing band and footer, 9a Legal pages | 10 Tablet | 11 Phone */
 /* 1 Font and colours */
 @font-face{font-family:HK;src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--blue:#00507a;--deep:#00304a;--red:#c00000;--ink:#12242f;--grey:#53626c;--line:#dce1e5;--soft:#f3f5f7;--pad:clamp(24px,6.25vw,120px);--gap:clamp(76px,9.5vw,152px)}
@@ -70,6 +70,11 @@ footer{background:var(--blue);color:#d3e1ea;padding:0 var(--pad) 36px;font-size:
 .ft b{display:block;font-weight:500;color:#fff;margin-bottom:6px}.ft p{margin-top:14px;max-width:19em}.cr{margin-top:44px;font-size:14.5px;color:#c4d6e1}
 @media(prefers-reduced-motion:no-preference){.hero>div>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.hero p{animation-delay:.08s!important}.hero .btn{animation-delay:.16s}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 9a Legal pages, consent box and footer links */
+.lg{color:#fff;text-decoration:underline;text-underline-offset:4px;margin-right:18px}.cr{line-height:2}
+.flat.sm{padding:52px var(--pad) 46px}.flat.sm h1{font-size:clamp(38px,3.4vw,52px)}.flat.sm p{margin-top:12px}
+.legal{padding-top:40px}.legal>*{max-width:46em}.legal .up{color:var(--grey);margin-bottom:34px}.legal h2{font-size:23px;font-weight:500;margin:34px 0 10px;letter-spacing:-.01em}.legal p{margin:0 0 12px}.legal ul{margin:0 0 12px;padding-left:22px;list-style:disc}.legal li{margin:5px 0}.legal a,.agree a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.enq .agree{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.45}.enq .agree input{flex:none;width:24px;height:24px;margin:1px 0 0;padding:0;accent-color:#00507a}
 /* 10 Tablet */
 @media(max-width:1000px){header{height:64px;padding-right:var(--pad)}header img{height:44px}.menu{display:block}nav{display:none;position:fixed;inset:64px 0 0;overflow:auto;background:var(--blue);flex-direction:column;gap:0;padding:14px var(--pad) 40px;font-size:23px}nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid #2b6f95}nav .on{font-weight:600}nav .x{display:block}
 .hero{height:max(58vw,400px)}.hero picture img{object-position:100% 70%}.hero>div{max-width:39vw;padding-bottom:16px}.hero h1{font-size:clamp(27px,4.4vw,44px)}.hero p{font-size:17px;margin-top:14px}.hero .btn{margin-top:20px}.hero span.l{font-size:16px}.pg-process .hero>div{padding-top:28px;max-width:60vw}

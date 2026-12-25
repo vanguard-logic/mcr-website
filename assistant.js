@@ -182,7 +182,7 @@
   function msg(t, who) { var d = document.createElement('div'); d.className = 'm ' + who; d.textContent = t; bd.appendChild(d); scroll(); return d; }
   function links(ls, wa, q, chips, tag) {
     var d = document.createElement('div'); d.className = 'lk'; var h = '';
-    (ls || []).forEach(function (l) { if (l) h += '<a href="' + l[1] + '">' + esc(l[0]) + ' ›</a>'; });
+    (ls || []).forEach(function (l) { if (l) h += '<a href="' + l[1] + '"' + (l[2] ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l[0]) + ' ›</a>'; });
     if (wa) h += '<a class="wa" target="_blank" rel="noopener" href="' + WA + (q ? '?text=' + encodeURIComponent(q) : '') + '">WhatsApp Us</a>';
     (chips || []).forEach(function (c) { h += '<button type="button">' + esc(c) + '</button>'; });
     if (!h) return; d.innerHTML = h; if (tag) d.setAttribute('data-t', tag); bd.appendChild(d); scroll();
@@ -236,8 +236,8 @@
   function finish() {
     brief.n = brief.list.length;
     inp.placeholder = 'Type your question…';
-    var sum = 'Here is your ' + BRIEFS[brief.type].t.toLowerCase() + ':\n\n' + done().map(function (q) { return q.k + ': ' + brief.a[q.k]; }).join('\n') + '\n\nTap Send to MCR and our team will contact you.';
-    bot(sum, null, false, null, ['Send to MCR', 'Start again'], 'send');
+    var sum = 'Here is your ' + BRIEFS[brief.type].t.toLowerCase() + ':\n\n' + done().map(function (q) { return q.k + ': ' + brief.a[q.k]; }).join('\n') + '\n\nTap Send to MCR and our team will contact you. By sending, you agree that MCR Concept may use these details to reply to you, as explained in our Privacy Notice.';
+    bot(sum, null, false, null, ['Send to MCR', 'Start again'], 'send', function () { links([['Privacy Notice', R + 'privacy.html', 1]]); });
   }
   function sendBrief() {
     var a = brief.a, note = msg('Sending…', 'b'), t = BRIEFS[brief.type].t;

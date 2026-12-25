@@ -59,6 +59,7 @@
     var n = v('phone').replace(/\D/g, '').length;
     if (n < 5 || n > 17 || /[a-z]/i.test(v('phone'))) return need('phone', 'Please enter a valid mobile or WhatsApp number.');
     if (!v('idea')) return need('idea', 'Please tell us about your product idea.');
+    if (!f.elements.agree.checked) return need('agree', 'Please tick the box to agree, so that we can reply to you.');
     b.disabled = true; msg.hidden = true; b.parentNode.before(msg);
     fetch('https://formsubmit.co/ajax/mcr@mcrconceptvld.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ _subject: 'Website enquiry - ' + v('name') + ' (' + v('country') + ')', _cc: 'migiecmb@gmail.com', _template: 'table', _captcha: 'false', Name: v('name'), Company: v('company') || '-', Email: v('email'), Country: v('country'), Mobile: number(), Category: v('cat'), Idea: v('idea') }) })
