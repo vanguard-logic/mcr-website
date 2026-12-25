@@ -54,6 +54,8 @@ ol.det h2{color:var(--ink)}
 /* 7 Form */
 form.enq{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}.enq label{display:block;font-size:16px;font-weight:500}.enq .f{grid-column:1/-1}
 .enq input,.enq select,.enq textarea{display:block;width:100%;margin-top:6px;height:54px;padding:0 16px;border:1px solid #9aa8b1;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:17px}.enq textarea{height:160px;padding:12px 14px;resize:vertical}.enq :is(input,select,textarea):focus{outline:2px solid var(--blue);outline-offset:-1px}
+.tel{position:relative;display:flex;gap:8px;margin-top:6px}.tel input{margin:0;flex:1;min-width:0}.dial{flex:none;height:54px;min-width:72px;padding:0 12px;display:flex;align-items:center;justify-content:center;border:1px solid #9aa8b1;border-radius:12px;background:#eef2f4;font-weight:500;font-size:17px}.dial[hidden]{display:none}.enq select{text-overflow:ellipsis}
+dialog.ty{margin:auto;width:min(420px,calc(100% - 40px));padding:40px 32px 32px;border:0;border-radius:24px;text-align:center;color:inherit;background:#fff;box-shadow:0 24px 60px rgba(0,30,50,.35)}dialog.ty::backdrop{background:rgba(0,40,62,.6)}.ty h2{margin:18px 0 10px;font-size:28px;overflow-wrap:anywhere}.ty p{margin-bottom:26px}.ty .btn{width:100%;justify-content:center;padding:6px 26px}.ty .btn::after{display:none}.enq label+.msg{margin-top:-14px}
 .msg{grid-column:1/-1;font-weight:500}.msg.bad{color:var(--red)}.msg.good{color:#176636}.enq .n{grid-column:1/-1;font-size:16px;color:var(--grey)}
 .ways a,.ways div{display:block}.ways>*{padding:16px 0;border-top:1px solid var(--line)}.ways small{display:block;font-size:15px;color:var(--grey)}.ways a:hover{color:var(--blue)}
 /* 8 Apps and machinery */

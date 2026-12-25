@@ -35,16 +35,35 @@
   if (item && !f.idea.value) f.idea.value = 'I am interested in: ' + item + '\n';
   var msg = $('.msg'), b = f.querySelector('button');
   function say(t, c) { msg.textContent = t; msg.className = 'msg ' + c; msg.hidden = false; }
+  /* 4a Country fills in the dialling code */
+  var c = f.elements.country, dial = $('.dial'), ty = $('dialog.ty');
+  function code() { var o = c.options[c.selectedIndex]; return o && o.dataset.d ? '+' + o.dataset.d : ''; }
+  c.onchange = function () { dial.textContent = code(); dial.hidden = !code(); };
+  /* 4b The full number, ready to call: 077 123 4567 becomes +94 77 123 4567 */
+  function number() {
+    var t = f.elements.phone.value.trim();
+    if (/^(\+|00)/.test(t)) return t.replace(/^00/, '+');
+    return code() + ' ' + (c.value === 'Italy' ? t : t.replace(/^\(?0/, function (x) { return x.length > 1 ? '(' : ''; }));
+  }
+  /* 4c Thank-you popup */
+  if (ty) { ty.querySelector('button').onclick = function () { ty.close(); }; ty.onclick = function (e) { if (e.target === ty) ty.close(); }; }
+  function thanks(n) { $('#tyh').textContent = 'Thank You, ' + n; msg.hidden = true; if (ty.showModal) ty.showModal(); else say('Thank you. We have received your enquiry and will contact you soon.', 'good'); }
+  /* 4d Check and send */
   f.onsubmit = function (e) {
     e.preventDefault();
     var v = function (k) { return f.elements[k].value.trim(); };
-    if (!v('name') || !v('idea')) return say('Please enter your name, email and product idea.', 'bad');
-    if (!/^\S+@\S+\.\S+$/.test(v('email'))) return say('Please enter a valid email address.', 'bad');
-    b.disabled = true; msg.hidden = true;
+    function need(k, t) { f.elements[k].closest('label').after(msg); say(t, 'bad'); f.elements[k].focus(); }
+    if (!v('name')) return need('name', 'Please enter your name.');
+    if (!/^\S+@\S+\.\S+$/.test(v('email'))) return need('email', 'Please enter a valid email address.');
+    if (!v('country')) return need('country', 'Please select your country.');
+    var n = v('phone').replace(/\D/g, '').length;
+    if (n < 5 || n > 17 || /[a-z]/i.test(v('phone'))) return need('phone', 'Please enter a valid mobile or WhatsApp number.');
+    if (!v('idea')) return need('idea', 'Please describe your product idea.');
+    b.disabled = true; msg.hidden = true; b.parentNode.before(msg);
     fetch('https://formsubmit.co/ajax/mcr@mcrconceptvld.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ _subject: 'Website enquiry - ' + v('name'), _cc: 'migiecmb@gmail.com', _template: 'table', _captcha: 'false', Name: v('name'), Company: v('company') || '-', Email: v('email'), Phone: v('phone') || '-', Category: v('cat'), Idea: v('idea') }) })
+      body: JSON.stringify({ _subject: 'Website enquiry - ' + v('name') + ' (' + v('country') + ')', _cc: 'migiecmb@gmail.com', _template: 'table', _captcha: 'false', Name: v('name'), Company: v('company') || '-', Email: v('email'), Country: v('country'), Mobile: number(), Category: v('cat'), Idea: v('idea') }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (r) { if (String(r.success) === 'false') throw 0; f.reset(); say('Thank you. Your enquiry has been sent, and we will reply soon.', 'good'); })
+      .then(function (r) { if (String(r.success) === 'false') throw 0; var who = v('name'); f.reset(); c.onchange(); thanks(who); })
       .catch(function () { say('Your enquiry could not be sent. Please email mcr@mcrconceptvld.com or message us on WhatsApp.', 'bad'); })
       .finally(function () { b.disabled = false; });
   };
