@@ -1,5 +1,6 @@
-/* MCR Concept falling snow. INDEX: 1 Set-up | 2 Snowflakes | 3 Movement. To stop the snow, remove snow.js from the pages. */
+/* MCR Concept falling snow. INDEX: 1 Set-up | 2 Snowflakes | 3 Movement. The snow stops by itself on 15 January 2027. */
 (function () {
+  if (Date.now() >= Date.parse('2027-01-15T00:00:00+05:30')) return;
   /* 1 Set-up: sits over the page but never blocks a tap; still for visitors who switch motion off */
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var c = document.createElement('canvas'), x = c.getContext('2d'), w, h, F = [], last = 0, on = true;
